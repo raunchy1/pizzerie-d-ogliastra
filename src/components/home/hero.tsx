@@ -50,11 +50,14 @@ export function Hero() {
   const { open } = useReservation();
 
   return (
-    <section ref={sectionRef} className="relative h-screen-safe min-h-[640px] overflow-hidden bg-charcoal noise">
-      <motion.div style={{ x: bgX, y: bgY }} className="absolute inset-[-4%]">
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen-safe overflow-x-hidden bg-charcoal noise lg:h-screen-safe lg:overflow-hidden"
+    >
+      <motion.div style={{ x: bgX, y: bgY }} className="absolute inset-0 min-h-full lg:inset-[-4%]">
         <SlotImage
           slot={getSlot("hero")}
-          className="h-full w-full"
+          className="h-full min-h-full w-full"
           sizes="100vw"
           imgClassName="object-cover object-center scale-105"
           unoptimized
@@ -85,15 +88,15 @@ export function Hero() {
         </motion.span>
       ))}
 
-      <div className="relative z-10 flex h-full flex-col justify-between px-4 pb-8 pt-[calc(5.5rem+env(safe-area-inset-top))] sm:px-6 sm:pb-10 md:px-10 lg:px-16">
-        <div className="broken-grid flex-1 items-end">
+      <div className="relative z-10 flex flex-col gap-8 px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[calc(4.5rem+env(safe-area-inset-top))] sm:gap-10 sm:px-6 sm:pb-10 md:px-10 lg:h-full lg:justify-between lg:gap-0 lg:px-16 lg:pb-8 lg:pt-[calc(5.5rem+env(safe-area-inset-top))]">
+        <div className="broken-grid lg:flex-1 lg:items-end">
           {/* Editorial headline — cols 1-7 */}
-          <div className="col-span-12 flex flex-col justify-end lg:col-span-7">
+          <div className="col-span-12 flex flex-col lg:col-span-7 lg:justify-end">
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="label-caps mb-6 text-gold/80"
+              className="label-caps mb-4 text-gold/80 sm:mb-6"
             >
               {business.address.city} · {business.address.region}
             </motion.p>
@@ -111,7 +114,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.9 }}
-              className="mt-6 max-w-md text-base leading-relaxed text-cream/60 md:text-lg"
+              className="mt-4 max-w-md text-base leading-relaxed text-cream/60 sm:mt-6 md:text-lg"
             >
               {business.tagline}
             </motion.p>
@@ -119,7 +122,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.1 }}
-              className="mt-8 flex flex-wrap gap-4"
+              className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4"
             >
               <Button variant="copper" size="lg" onClick={open}>
                 Prenota
@@ -135,22 +138,23 @@ export function Hero() {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 1.3, duration: 0.8 }}
-            className="col-span-12 mt-8 lg:col-span-5 lg:mt-0 lg:col-start-8"
+            className="col-span-12 lg:col-span-5 lg:col-start-8"
+            id="prenota-rapida"
           >
-            <div className="rounded-sm border border-charcoal/10 bg-cream/97 p-5 shadow-2xl ring-1 ring-white/60 sm:p-6 md:p-8">
+            <div className="rounded-sm border border-charcoal/10 bg-cream p-5 shadow-2xl sm:p-6 md:p-8">
               <p className="label-caps mb-2 text-copper">Prenotazione rapida</p>
-              <p className="font-display mb-5 text-2xl font-light text-charcoal">Il tuo tavolo</p>
-              <ReservationForm />
+              <p className="font-display mb-4 text-xl font-light text-charcoal sm:mb-5 sm:text-2xl">Il tuo tavolo</p>
+              <ReservationForm compact />
             </div>
           </motion.div>
         </div>
 
-        {/* Stats bar */}
+        {/* Stats bar — desktop only (saves space on mobile) */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.6 }}
-          className="mt-6 flex items-end justify-between border-t border-cream/10 pt-5 sm:mt-8 sm:pt-6"
+          className="hidden items-end justify-between border-t border-cream/10 pt-6 md:flex"
         >
           <div className="flex gap-6 sm:gap-10 md:gap-16">
             <div>
