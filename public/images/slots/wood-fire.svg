@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+<linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#1a1816"/>
+<stop offset="50%" stop-color="#2a2724"/>
+<stop offset="100%" stop-color="#1a1816"/>
+</linearGradient>
+<linearGradient id="a" x1="0%" y1="100%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#b87333" stop-opacity="0.3"/>
+<stop offset="100%" stop-color="#c9a962" stop-opacity="0.1"/>
+</linearGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#g)"/>
+<rect width="1200" height="800" fill="url(#a)"/>
+<text x="600" y="380" text-anchor="middle" fill="#c9a962" font-family="Georgia,serif" font-size="32" font-weight="300" letter-spacing="0.15em" opacity="0.7">wood fire</text>
+<text x="600" y="430" text-anchor="middle" fill="#e8e0d4" font-family="sans-serif" font-size="13" opacity="0.4">Sostituire con foto approvata del proprietario</text>
+</svg>
